@@ -1,0 +1,190 @@
+/* Fonts loaded via <link> in index.html for faster first paint */
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body {
+    /* transparent so the fixed background image shows through */
+    background: transparent;
+    @apply text-white font-sans;
+    overscroll-behavior: none;
+    /* Smooth GPU-composited scrolling */
+    -webkit-overflow-scrolling: touch;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Lora', Georgia, Cambria, ui-serif, serif;
+    @apply tracking-tight;
+    /* Prevent layout shift while font loads */
+    font-display: swap;
+  }
+  ::selection {
+    @apply bg-ocean-400/30 text-white;
+  }
+  /* Lazy render off-screen sections for faster scroll */
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ocean-500 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-ocean-600 text-white px-5 py-3 shadow-soft hover:bg-ocean-700 hover:shadow-card active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-white text-navy-800 px-5 py-3 border border-navy-200 shadow-soft hover:bg-navy-50 hover:border-navy-300 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-navy-700 px-4 py-2 hover:bg-navy-100 active:scale-[0.98];
+  }
+  .btn-accent {
+    @apply btn bg-sand-500 text-white px-5 py-3 shadow-soft hover:bg-sand-600 active:scale-[0.98];
+  }
+  .card {
+    @apply rounded-3xl bg-white shadow-card border border-navy-100/70 overflow-hidden;
+    /* GPU-accelerate hover transform */
+    transition: transform 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 200ms ease;
+    will-change: transform;
+  }
+  .card:hover {
+    @apply translate-y-[-4px] shadow-lift;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-navy-200 bg-white px-4 py-3 text-navy-900 placeholder-navy-400 shadow-soft focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 focus:outline-none transition;
+  }
+  .label {
+    @apply block text-sm font-semibold text-navy-700 mb-1.5;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-navy-100/70 rounded-2xl;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full;
+    content: '';
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: shimmer 1.2s infinite;
+    will-change: transform;
+  }
+  .section-title {
+    @apply text-2xl sm:text-3xl font-bold text-navy-900;
+  }
+  .section-eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.18em] text-ocean-600;
+  }
+}
+
+@layer utilities {
+  .roamiq-map-marker {
+    background: transparent;
+    border: 0;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+    mask-image: linear-gradient(to right, black 80%, transparent 100%);
+  }
+  
+  .glass {
+    @apply bg-white/15 backdrop-blur-md border border-white/20;
+  }
+  .glass-dark {
+    @apply bg-navy-900/40 backdrop-blur-md border border-white/10;
+  }
+  .card-3d {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+  }
+  .card-3d:hover {
+    transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+    @apply shadow-lift border-forest-300/50;
+  }
+  .nature-gradient {
+    @apply bg-gradient-to-br from-forest-900 via-ocean-800 to-navy-900;
+  }
+  .hero-parallax {
+    background-position: center;
+    background-size: cover;
+    /* Use transform-based parallax — avoids paint on every scroll */
+    will-change: transform;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ocean-300 to-forest-300;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .btn-nature {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold text-white px-6 py-3 bg-gradient-to-r from-forest-600 to-ocean-600 shadow-soft;
+    transition: filter 200ms ease, transform 150ms ease, box-shadow 150ms ease;
+    will-change: transform;
+  }
+  .btn-nature:hover {
+    filter: brightness(1.1);
+    @apply shadow-lift -translate-y-1;
+  }
+  .btn-nature:active {
+    @apply translate-y-0 scale-[0.98];
+  }
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-ocean-500/50 rounded-full hover:bg-ocean-600/80;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-100px) translateX(20px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes shimmer-move {
+  100% { transform: translateX(100%); }
+}
+
+@keyframes counter-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.preserve-3d { transform-style: preserve-3d; }
