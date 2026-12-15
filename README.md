@@ -76,3 +76,13 @@ Alternatively, you can double-click `run-project.bat` on Windows.
 
 ## 📄 License
 This project is open-source and available under the [MIT License](LICENSE).
+
+## Demo Access
+
+There is no verified fixed username/password demo account in the current source.
+
+- The frontend currently uses **local browser storage for demo authentication**; this is not server-verified user authentication.
+- The backend's `API_WRITE_TOKEN` is a server-to-server protection token, **not a user login password**. Never put it in a `VITE_*` variable or publish it in this README.
+- Explore the application using its demo UI. Do not enter real personal information.
+
+**Security limitation:** Do not use this demo authentication for real accounts or private user data until server-side authentication, session management and per-user authorization are implemented and tested.
