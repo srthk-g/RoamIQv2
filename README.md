@@ -47,6 +47,12 @@ Key variables:
 - `VITE_GEMINI_API_KEY`: (Optional) Free Google Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 - `VITE_API_URL`: (Optional) Set to an external API URL if hosting frontend and backend separately.
 
+### Backend security configuration
+
+The API now denies private collection reads, data writes, and database reset unless a server-only `API_WRITE_TOKEN` is configured. Set a long random value in the backend environment and configure `CORS_ORIGINS` with the exact deployed frontend origin. Never expose `API_WRITE_TOKEN` through a `VITE_*` variable or browser bundle.
+
+**Important:** The frontend's existing demo authentication still relies on local browser storage. The API token is an interim protection, not user-level authentication or ownership-based authorization. Do not deploy this project with real user data until server-side login, session management, and per-user permissions are completed.
+
 ### 4. Run development server
 ```bash
 npm run dev
